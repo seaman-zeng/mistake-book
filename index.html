@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>错题本 · 原型预览</title>
+<style>
+  :root {
+    --paper: #F6F7F5;
+    --ink: #24302A;
+    --ink-soft: #6B7B72;
+    --sage: #4A7C59;
+    --sage-dark: #3B6648;
+    --line: #DDE5DF;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { width: 100%; max-width: 720px; }
+  header { margin-bottom: 32px; }
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--sage);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  h1 { font-size: 30px; line-height: 1.3; margin: 0 0 10px; letter-spacing: -.01em; }
+  .sub { color: var(--ink-soft); font-size: 15px; line-height: 1.7; margin: 0; }
+  .cards { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 560px) { .cards { grid-template-columns: 1fr; } h1 { font-size: 25px; } }
+  a.card {
+    display: block;
+    padding: 22px 22px 20px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  a.card:hover {
+    transform: translateY(-2px);
+    border-color: var(--sage);
+    box-shadow: 0 10px 26px -14px rgba(74,124,89,.5);
+  }
+  .icon { font-size: 22px; margin-bottom: 12px; display: block; }
+  .card h2 { font-size: 17px; margin: 0 0 6px; font-weight: 600; }
+  .card p { margin: 0; font-size: 13px; color: var(--ink-soft); line-height: 1.6; }
+  .meta { margin-top: 14px; font-size: 12px; color: var(--sage-dark); font-weight: 500; }
+  footer {
+    margin-top: 30px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.8;
+  }
+  code {
+    background: #EDF2EE;
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-size: 12px;
+    color: var(--sage-dark);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Mistake Book · Prototype</div>
+    <h1>错题本 · 界面原型</h1>
+    <p class="sub">两个端各一份静态页面，纯前端、无后端依赖，可直接在手机或电脑浏览器打开。</p>
+  </header>
+
+  <div class="cards">
+    <a class="card" href="mobile.html">
+      <span class="icon">📱</span>
+      <h2>家长端 · 移动版</h2>
+      <p>手机 / 平板上使用，拍照录入、错因打标、复习排期。</p>
+      <div class="meta">打开 mobile.html →</div>
+    </a>
+    <a class="card" href="pc.html">
+      <span class="icon">💻</span>
+      <h2>家长端 · 桌面版</h2>
+      <p>宽屏布局，适合批量录入与数据统计查看。</p>
+      <div class="meta">打开 pc.html →</div>
+    </a>
+  </div>
+
+  <footer>
+    静态原型，数据未接入后端，刷新后回到初始状态。<br />
+    样式依赖 CDN（Tailwind / Lucide / Google Fonts），首次加载需要联网。
+  </footer>
+</div>
+</body>
+</html>
